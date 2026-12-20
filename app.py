@@ -16,7 +16,8 @@ Settings.embed_model = HuggingFaceEmbedding(model_name="BAAI/bge-small-en-v1.5")
 @st.cache_resource
 def load_index():
     file_extractor = {".pdf": PyMuPDFReader()}
-    documents = SimpleDirectoryReader("data", file_extractor=file_extractor).load_data()
+        documents = SimpleDirectoryReader(".", required_exts=[".pdf"], file_extractor=file_extractor).load_data()
+
     return VectorStoreIndex.from_documents(documents)
 
 index = load_index()
